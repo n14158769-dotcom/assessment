@@ -18,8 +18,14 @@ assessmentButton.addEventListener(
     
     // headerDivision の作成
     const headerDivision = document.createElement('div');
-    headerDivision.setAttribute('class', 'card-header text-bg-primary');
-    headerDivision.innerText = '診断結果';
+    headerDivision.setAttribute('class', 'card-header');
+    const randomColor = cardColors[
+      Math.floor(Math.random() * cardColors.length)
+    ];
+
+    headerDivision.style.backgroundColor = randomColor;
+    headerDivision.style.color = "#FFFFFF";
+    headerDivision.innerText = userName + 'の診断結果';
 
     // bodyDivision の作成
     const bodyDivision = document.createElement('div');
@@ -48,7 +54,11 @@ assessmentButton.addEventListener(
 
     anchor.setAttribute('href', hrefValue);
     anchor.setAttribute('class', 'twitter-hashtag-button');
-    anchor.setAttribute('data-text', result);
+    const siteUrl = "https://n14158769-dotcom.github.io/assessment/assessment.html";
+
+    const tweetText =
+      result + "\n\n診断はこちら！\n" + siteUrl+"\n";
+    anchor.setAttribute('data-text', tweetText);
     anchor.innerText = 'Tweet #あなたのいいところ';
 
     tweetDivision.appendChild(anchor);
@@ -56,6 +66,7 @@ assessmentButton.addEventListener(
     const script = document.createElement('script');
     script.setAttribute('src', 'https://platform.twitter.com/widgets.js');
     tweetDivision.appendChild(script);
+    userNameInput.value = "";
   }
 );
 
@@ -67,24 +78,41 @@ userNameInput.addEventListener(
     }
   }
 )
-
+const cardColors = [
+  '#D65A5A',
+  '#D97736',
+  '#B68A24',
+  '#758F32',
+  '#39946B',
+  '#269B9B',
+  '#3985B5',
+  '#526DB5',
+  '#725DB5',
+  '#965BB5',
+  '#B65391',
+  '#B54F70',
+  '#65758A',
+  '#687C68',
+  '#82705D',
+  '#565D70'
+];
 const answers = [
-  '###userName###のいいところは声です。###userName###の特徴的な声は皆を惹きつけ、心に残ります。',
-  '###userName###のいいところはまなざしです。###userName###に見つめられた人は、気になって仕方がないでしょう。',
-  '###userName###のいいところは情熱です。###userName###の情熱に周りの人は感化されます。',
-  '###userName###のいいところは厳しさです。###userName###の厳しさがものごとをいつも成功に導きます。',
-  '###userName###のいいところは知識です。博識な###userName###を多くの人が頼りにしています。',
-  '###userName###のいいところはユニークさです。###userName###だけのその特徴が皆を楽しくさせます。',
-  '###userName###のいいところは用心深さです。###userName###の洞察に、多くの人が助けられます。',
-  '###userName###のいいところは見た目です。内側から溢れ出る###userName###の良さに皆が気を惹かれます。',
-  '###userName###のいいところは決断力です。###userName###がする決断にいつも助けられる人がいます。',
-  '###userName###のいいところは思いやりです。###userName###に気をかけてもらった多くの人が感謝しています。',
-  '###userName###のいいところは感受性です。###userName###が感じたことに皆が共感し、わかりあうことができます。',
-  '###userName###のいいところは節度です。強引すぎない###userName###の考えに皆が感謝しています。',
-  '###userName###のいいところは好奇心です。新しいことに向かっていく###userName###の心構えが多くの人に魅力的に映ります。',
-  '###userName###のいいところは気配りです。###userName###の配慮が多くの人を救っています。',
-  '###userName###のいいところはそのすべてです。ありのままの###userName###自身がいいところなのです。',
-  '###userName###のいいところは自制心です。やばいと思ったときにしっかりと衝動を抑えられる###userName###が皆から評価されています。'
+  '###userName###のいいところは声です。\n###userName###の特徴的な声は皆を惹きつけ、心に残ります。',
+  '###userName###のいいところはまなざしです。\n###userName###に見つめられた人は、気になって仕方がないでしょう。',
+  '###userName###のいいところは情熱です。\n###userName###の情熱に周りの人は感化されます。',
+  '###userName###のいいところは厳しさです。\n###userName###の厳しさがものごとをいつも成功に導きます。',
+  '###userName###のいいところは知識です。\n博識な###userName###を多くの人が頼りにしています。',
+  '###userName###のいいところはユニークさです。\n###userName###だけのその特徴が皆を楽しくさせます。',
+  '###userName###のいいところは用心深さです。\n###userName###の洞察に、多くの人が助けられます。',
+  '###userName###のいいところは見た目です。\n内側から溢れ出る###userName###の良さに皆が気を惹かれます。',
+  '###userName###のいいところは決断力です。\n###userName###がする決断にいつも助けられる人がいます。',
+  '###userName###のいいところは思いやりです。\n###userName###に気をかけてもらった多くの人が感謝しています。',
+  '###userName###のいいところは感受性です。\n###userName###が感じたことに皆が共感し、わかりあうことができます。',
+  '###userName###のいいところは節度です。\n強引すぎない###userName###の考えに皆が感謝しています。',
+  '###userName###のいいところは好奇心です。\n新しいことに向かっていく###userName###の心構えが多くの人に魅力的に映ります。',
+  '###userName###のいいところは気配りです。\n###userName###の配慮が多くの人を救っています。',
+  '###userName###のいいところはそのすべてです。\nありのままの###userName###自身がいいところなのです。',
+  '###userName###のいいところは自制心です。\nやばいと思ったときにしっかりと衝動を抑えられる###userName###が皆から評価されています。'
 ];
 
 /**
@@ -115,7 +143,7 @@ function test() {
   console.log('太郎');
   console.assert(
     assessment('太郎') ===
-    '太郎のいいところは決断力です。太郎がする決断にいつも助けられる人がいます。',
+    '太郎のいいところは決断力です。\n太郎がする決断にいつも助けられる人がいます。',
     '診断結果の文言の特定の部分を名前に置き換える処理が正しくありません。'
   );
 
@@ -123,7 +151,7 @@ function test() {
   console.log('次郎');
   console.assert(
     assessment('次郎') ===
-    '次郎のいいところは自制心です。やばいと思ったときにしっかりと衝動を抑えられる次郎が皆から評価されています。',
+    '次郎のいいところは自制心です。\nやばいと思ったときにしっかりと衝動を抑えられる次郎が皆から評価されています。',
     '診断結果の文言の特定の部分を名前に置き換える処理が正しくありません。'
   );
 
@@ -131,7 +159,7 @@ function test() {
   console.log('花子');
   console.assert(
     assessment('花子') ===
-    '花子のいいところはまなざしです。花子に見つめられた人は、気になって仕方がないでしょう。',
+    '花子のいいところはまなざしです。\n花子に見つめられた人は、気になって仕方がないでしょう。',
     '診断結果の文言の特定の部分を名前に置き換える処理が正しくありません。'
   );
 
